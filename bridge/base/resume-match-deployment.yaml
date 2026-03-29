@@ -1,0 +1,51 @@
+#! resume-match-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: resume-match
+    namespace: resumematch1
+    labels:
+        com.docker.compose.project: resumematch1
+        com.docker.compose.service: resume-match
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: resumematch1
+            com.docker.compose.service: resume-match
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: resumematch1
+                com.docker.compose.service: resume-match
+                com.docker.compose.network.default: "true"
+        spec:
+            restartPolicy: unless-stopped
+            containers:
+                - name: resume-match
+                  image: resumematch1-resume-match
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: SUPABASE_KEY
+                      value: "sb_publishable_B_hQTy1LH1hWsZwlHUcbZw_FnUC952N"
+                    - name: SUPABASE_URL
+                      value: "https://phvlfdbpwgjjdvjnqtkf.supabase.co"
+                    - name: debug
+                      value: "true"
+                    - name: port
+                      value: "5000"
+                  livenessProbe:
+                    exec:
+                        command:
+                            - /bin/sh
+                            - -c
+                            - curl -f http://localhost:5000/
+                    periodSeconds: 30
+                    timeoutSeconds: 10
+                    failureThreshold: 3
+                  ports:
+                    - name: resume-mat-5000
+                      containerPort: 5000

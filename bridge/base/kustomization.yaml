@@ -1,0 +1,10 @@
+#! kustomization.yaml
+# Generated code, do not edit
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+    - 0-resumematch1-namespace.yaml
+    - default-network-policy.yaml
+    - resume-match-deployment.yaml
+    - resume-match-expose.yaml
+    - resume-match-service.yaml
